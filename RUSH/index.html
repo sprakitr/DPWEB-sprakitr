@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniPark - ระบบจองที่จอดรถในมหาวิทยาลัย | University Parking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <span>UniPark <strong>42</strong></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+                <a href="#booking" data-th="จองที่จอดรถ" data-en="Book a Spot">จองที่จอดรถ</a>
+                <a href="#rules" data-th="กฎระเบียบและข้อมูล" data-en="Rules & Info">กฎระเบียบและข้อมูล</a>
+
+                <div class="nav-controls">
+                    <button id="langToggle" class="btn-outline" title="Switch Language">EN / TH</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container hero-box">
+            <span class="badge" data-th="ลานจอดรถกลางมหาวิทยาลัย" data-en="Main Campus Parking Lot">ลานจอดรถกลางมหาวิทยาลัย</span>
+            <h1 data-th="จองที่จอดรถในมหาวิทยาลัยล่วงหน้า หมดปัญหาวนหาที่จอด" data-en="Reserve Your Campus Parking Spot in Advance">จองที่จอดรถในมหาวิทยาลัยล่วงหน้า หมดปัญหาวนหาที่จอด</h1>
+            <p data-th="ตรวจสอบสถานะช่องจอดว่างแบบเรียลไทม์ คลิกเลือกช่องที่ต้องการ และยืนยันสิทธิ์การเข้าจอดได้ภายใน 30 วินาที" data-en="Check real-time parking availability, pick your preferred slot, and confirm your reservation in 30 seconds.">ตรวจสอบสถานะช่องจอดว่างแบบเรียลไทม์ คลิกเลือกช่องที่ต้องการ และยืนยันสิทธิ์การเข้าจอดได้ภายใน 30 วินาที</p>
+            <div class="hero-buttons">
+                <a href="#booking" class="btn-primary" data-th="เริ่มจองที่จอดเลย" data-en="Reserve Now">เริ่มจองที่จอดเลย</a>
+                <a href="#rules" class="btn-secondary" data-th="ดูระเบียบการจอด" data-en="Parking Rules">ดูระเบียบการจอด</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="section bg-alt">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-th="ผังลานจอดรถและระบบจองออนไลน์" data-en="Parking Lot Map & Online Booking">ผังลานจอดรถและระบบจองออนไลน์</h2>
+                <p data-th="คลิกเลือกช่องจอดสีเขียวที่ว่างอยู่ แล้วกรอกข้อมูลเพื่อยืนยันการจอง" data-en="Click on an available green slot and fill in your details to confirm.">คลิกเลือกช่องจอดสีเขียวที่ว่างอยู่ แล้วกรอกข้อมูลเพื่อยืนยันการจอง</p>
+            </div>
+
+            <div class="booking-layout">
+
+                <div class="parking-map-box">
+                    <div class="map-top-bar">
+                        <div class="legend">
+                            <span><i class="dot available"></i> <span data-th="ว่าง" data-en="Available">ว่าง</span></span>
+                            <span><i class="dot selected"></i> <span data-th="กำลังเลือก" data-en="Selected">กำลังเลือก</span></span>
+                            <span><i class="dot occupied"></i> <span data-th="ไม่ว่าง" data-en="Occupied">ไม่ว่าง</span></span>
+                        </div>
+                        <div id="availableCounter" class="counter-badge"></div>
+                    </div>
+
+                    <div id="parkingGrid" class="slots-grid">
+
+                    </div>
+                </div>
+
+        
+                <div class="booking-form-box">
+                    <h3 data-th="แบบฟอร์มยืนยันการจอง" data-en="Reservation Details">แบบฟอร์มยืนยันการจอง</h3>
+                    <form id="reservationForm">
+                        <div class="form-group">
+                            <label data-th="ช่องจอดที่เลือก" data-en="Selected Slot">ช่องจอดที่เลือก</label>
+                            <input type="text" id="selectedSlotInput" readonly placeholder="-- กรุณาคลิกเลือกช่องจอด --" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userName" data-th="ชื่อ-นามสกุล / รหัสนักศึกษา" data-en="Full Name / Student ID">ชื่อ-นามสกุล / รหัสนักศึกษา</label>
+                            <input type="text" id="userName" placeholder="เช่น 66010123 สมชาย ใจดี" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="licensePlate" data-th="เลขทะเบียนรถ" data-en="License Plate Number">เลขทะเบียนรถ</label>
+                            <input type="text" id="licensePlate" placeholder="เช่น 1กข 9999 กทม" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="timeSlot" data-th="ช่วงเวลาเข้าจอด" data-en="Time Slot">ช่วงเวลาเข้าจอด</label>
+                            <select id="timeSlot" required>
+                                <option value="08:00 - 12:00">08:00 - 12:00 (เช้า / Morning)</option>
+                                <option value="12:00 - 16:00">12:00 - 16:00 (บ่าย / Afternoon)</option>
+                                <option value="16:00 - 20:00">16:00 - 20:00 (เย็น / Evening)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary full-width" data-th="ยืนยันการจองที่จอดรถ" data-en="Confirm Reservation">ยืนยันการจองที่จอดรถ</button>
+                    </form>
+
+           
+                    <div id="ticketResult" class="ticket hidden"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section id="rules" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 data-th="กฎระเบียบและข้อมูลการให้บริการ" data-en="Parking Rules & Service Info">กฎระเบียบและข้อมูลการให้บริการ</h2>
+                <p data-th="เปิดให้บริการทุกวัน เวลา 06:00 - 22:00 น. (ฟรีสำหรับนักศึกษาและบุคลากร)" data-en="Open daily 06:00 - 22:00 (Free for students and staff)">เปิดให้บริการทุกวัน เวลา 06:00 - 22:00 น. (ฟรีสำหรับนักศึกษาและบุคลากร)</p>
+            </div>
+
+            <div class="rules-grid">
+                <div class="rule-item">
+                    <h4 data-th="เข้าจอดภายใน 15 นาที" data-en="15-Minute Grace Period">เข้าจอดภายใน 15 นาที</h4>
+                    <p data-th="ระบบจะสงวนสิทธิ์ช่องจอดให้ท่านเป็นเวลา 15 นาทีนับจากเวลาที่จอง หากเกินกำหนดระบบจะคืนสิทธิ์ให้ผู้อื่นอัตโนมัติ" data-en="Your spot is held for 15 minutes from the scheduled time. Late arrivals will automatically release the slot.">ระบบจะสงวนสิทธิ์ช่องจอดให้ท่านเป็นเวลา 15 นาทีนับจากเวลาที่จอง หากเกินกำหนดระบบจะคืนสิทธิ์ให้ผู้อื่นอัตโนมัติ</p>
+                </div>
+                <div class="rule-item">
+                    <h4 data-th="จำกัดความเร็ว 20 กม./ชม." data-en="20 km/h Speed Limit">จำกัดความเร็ว 20 กม./ชม.</h4>
+                    <p data-th="โปรดขับขี่ด้วยความระมัดระวังภายในเขตพื้นที่มหาวิทยาลัย และหยุดรถให้ทางคนเดินข้ามถนนทุกครั้ง" data-en="Drive safely within campus grounds and always yield to pedestrians at crosswalks.">โปรดขับขี่ด้วยความระมัดระวังภายในเขตพื้นที่มหาวิทยาลัย และหยุดรถให้ทางคนเดินข้ามถนนทุกครั้ง</p>
+                </div>
+                <div class="rule-item">
+                    <h4 data-th="ศูนย์รักษาความปลอดภัย 24 ชม." data-en="24/7 Campus Security">ศูนย์รักษาความปลอดภัย 24 ชม.</h4>
+                    <p data-th="พบปัญหาการจอดซ้อนคันหรือเหตุฉุกเฉิน ติดต่อฝ่ายจราจรและรักษาความปลอดภัย โทร. 02-000-4242" data-en="For double-parking issues or emergencies, contact Campus Security at 02-000-4242.">พบปัญหาการจอดซ้อนคันหรือเหตุฉุกเฉิน ติดต่อฝ่ายจราจรและรักษาความปลอดภัย โทร. 02-000-4242</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <p data-th="© 2026 UniPark - โปรเจกต์ระบบจองที่จอดรถในมหาวิทยาลัย | Discovery Piscine Rush (42 Bangkok)" data-en="© 2026 UniPark - University Parking Reservation System | Discovery Piscine Rush (42 Bangkok)">© 2026 UniPark - โปรเจกต์ระบบจองที่จอดรถในมหาวิทยาลัย | Discovery Piscine Rush (42 Bangkok)</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
